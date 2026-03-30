@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Avinash Trivedi — Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;700&family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:     #0a0a0a;
+      --panel:  #111111;
+      --card:   #181818;
+      --green:  #39ff14;
+      --yellow: #ffe600;
+      --white:  #f0f0f0;
+      --muted:  #666;
+      --border: rgba(57,255,20,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scanline */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      background: var(--bg);
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    /* TICKER 1 */
+    .ticker {
+      margin-top: 64px;
+      background: var(--green);
+      padding: 0.4rem 0;
+      overflow: hidden;
+    }
+
+    .ticker marquee {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #000;
+      letter-spacing: 0.14em;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-text {
+      position: absolute;
+      bottom: -0.12em;
+      left: -0.02em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 22vw, 240px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(57,255,20,0.07);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 4rem 4rem 7vw;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--green); }
+
+    h1.hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 8.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1.hero-name .line2 { color: var(--yellow); display: block; }
+
+    .hero-role {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-role span { color: var(--green); }
+
+    .hero-bio {
+      font-size: 0.97rem;
+      color: #888;
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-bio strong { color: var(--white); }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 0;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-green { background: var(--green); color: #000; }
+    .btn-green:hover { background: var(--yellow); transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--green); }
+
+    .btn-ghost { border: 1px solid #333; color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); transform: translate(-3px,-3px); box-shadow: 6px 6px 0 #333; }
+
+    /* Hero Right */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid #1e1e1e;
+    }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(40%) contrast(1.1);
+      display: block;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,10,0.55) 0%, transparent 60%), linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(57,255,20,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,20,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 2;
+    }
+
+    .hero-img-label {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      z-index: 3;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .hero-img-label span:first-child { color: var(--yellow); font-size: 1rem; }
+
+    .fchip {
+      position: absolute;
+      z-index: 4;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid var(--green);
+      padding: 0.4rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(8px);
+    }
+
+    .fchip-1 { top: 15%; right: 8%; animation: floatY 3s ease-in-out infinite alternate; }
+    .fchip-2 { top: 40%; left: 5%; animation: floatY 3.6s ease-in-out infinite alternate-reverse; }
+    .fchip-3 { top: 65%; right: 10%; animation: floatY 4.1s ease-in-out infinite alternate; }
+
+    @keyframes floatY { from{transform:translateY(0)} to{transform:translateY(-14px)} }
+
+    /* TICKER 2 */
+    .ticker-2 {
+      background: #111;
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 0.5rem 0;
+      overflow: hidden;
+    }
+
+    .ticker-2 marquee {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: #333;
+      letter-spacing: 0.18em;
+    }
+
+    .ticker-2 marquee b { color: var(--yellow); font-weight: 400; }
+
+    /* SECTIONS */
+    section { padding: 7rem 7vw; position: relative; }
+
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .sec-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      color: #1e1e1e;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    /* ABOUT */
+    #about { background: var(--panel); }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-img-outer {
+      position: relative;
+    }
+
+    .about-img-outer::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 16px; right: -16px; bottom: -16px;
+      border: 1px solid var(--yellow);
+      z-index: 0;
+    }
+
+    .about-img-outer img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(20%);
+      display: block;
+    }
+
+    .about-year {
+      position: absolute;
+      bottom: -30px; right: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--green);
+      line-height: 1;
+      z-index: 2;
+      opacity: 0.18;
+    }
+
+    .about-text p {
+      color: #888;
+      line-height: 1.85;
+      font-size: 0.97rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .about-text p strong { color: var(--white); }
+
+    .about-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .about-divider::before, .about-divider::after { content: ''; flex: 1; height: 1px; background: #1e1e1e; }
+
+    .about-divider span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--green);
+      letter-spacing: 0.15em;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid #1e1e1e;
+    }
+
+    .stat-item {
+      padding: 1.2rem 1rem;
+      border-right: 1px solid #1e1e1e;
+      text-align: center;
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--yellow);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid #1e1e1e;
+    }
+
+    .skill-card {
+      padding: 2rem 1.8rem;
+      border-right: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card:nth-child(3n) { border-right: none; }
+    .skill-card:nth-last-child(-n+3) { border-bottom: none; }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--green);
+      transition: width 0.35s;
+    }
+
+    .skill-card:hover::before { width: 100%; }
+    .skill-card:hover { background: rgba(57,255,20,0.03); }
+
+    .skill-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+
+    .skill-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .bar-wrap { height: 2px; background: #1e1e1e; }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      position: relative;
+    }
+
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      right: -1px; top: -2px;
+      width: 5px; height: 6px;
+      background: var(--green);
+    }
+
+    /* EDUCATION */
+    #education { background: var(--panel); }
+
+    .edu-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .edu-card {
+      border: 1px solid #1e1e1e;
+      padding: 2.5rem;
+      position: relative;
+      transition: border-color 0.25s;
+    }
+
+    .edu-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -1px; right: 2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--green);
+      background: var(--panel);
+      padding: 0 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .edu-card:hover { border-color: var(--yellow); }
+
+    .edu-icon-box {
+      width: 54px; height: 54px;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .edu-school {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-degree {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-year {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .edu-img-wrap img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      filter: grayscale(30%) contrast(1.1);
+      border: 1px solid #1e1e1e;
+      display: block;
+    }
+
+    .edu-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      margin-top: 0.8rem;
+    }
+
+    /* CONNECT */
+    #connect { background: var(--bg); }
+
+    .connect-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .connect-text p {
+      color: #888;
+      line-height: 1.8;
+      font-size: 0.97rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 0; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.2rem 1.4rem;
+      text-decoration: none;
+      color: var(--white);
+      border: 1px solid #1e1e1e;
+      border-bottom: none;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-link:last-child { border-bottom: 1px solid #1e1e1e; }
+
+    .contact-link::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: rgba(57,255,20,0.06);
+      transition: width 0.3s;
+    }
+
+    .contact-link:hover::before { width: 100%; }
+    .contact-link:hover { border-color: var(--green); color: var(--green); }
+
+    .clink-icon {
+      width: 40px; height: 40px;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .clink-info { flex: 1; }
+
+    .clink-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .clink-val { font-size: 0.88rem; font-weight: 600; margin-top: 0.1rem; }
+
+    .connect-visual { position: relative; }
+
+    .connect-visual img {
+      width: 100%;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+      display: block;
+      filter: grayscale(50%) contrast(1.05);
+      border: 1px solid #1e1e1e;
+    }
+
+    .connect-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.85) 100%);
+      z-index: 1;
+    }
+
+    .connect-visual-text {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.8rem;
+      z-index: 2;
+      border-top: 1px solid rgba(57,255,20,0.2);
+    }
+
+    .connect-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      color: var(--white);
+    }
+
+    .connect-quote span { color: var(--green); }
+
+    /* TICKER 3 */
+    .ticker-3 {
+      background: #000;
+      border-top: 1px solid #1e1e1e;
+      padding: 0.45rem 0;
+      overflow: hidden;
+    }
+
+    .ticker-3 marquee {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: #2a2a2a;
+      letter-spacing: 0.16em;
+    }
+
+    .ticker-3 marquee em { color: var(--yellow); font-style: normal; }
+
+    /* FOOTER */
+    footer {
+      background: #000;
+      border-top: 1px solid #1e1e1e;
+      padding: 2rem 7vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-logo span { color: var(--green); }
+
+    .footer-copy {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: #333;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+
+    .footer-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: #333;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--green); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 5rem 6vw 3rem; }
+      .hero-right { height: 55vw; border-left: none; border-top: 1px solid #1e1e1e; }
+      .fchip-2 { display: none; }
+      .about-layout, .edu-layout, .connect-layout { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .skill-card:nth-child(3n) { border-right: 1px solid #1e1e1e; }
+      .skill-card:nth-child(2n) { border-right: none; }
+      nav { padding: 0 4vw; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a { font-size: 0.65rem; }
+      .nav-links { gap: 1.4rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { border-right: none !important; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid #1e1e1e; }
+      section { padding: 4rem 5vw; }
+      footer { flex-direction: column; text-align: center; }
+      .sec-num { font-size: 3rem; }
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: var(--green); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">AVINASH.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- TICKER 1 -->
+  <div class="ticker">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      ▶ OPEN FOR OPPORTUNITIES &nbsp;&nbsp;▶&nbsp;&nbsp; FRONT END DEVELOPER &nbsp;&nbsp;▶&nbsp;&nbsp; AVAILABLE FOR FREELANCE &nbsp;&nbsp;▶&nbsp;&nbsp; REACT · JS · HTML · CSS · MYSQL &nbsp;&nbsp;▶&nbsp;&nbsp; BUILDING WEB EXPERIENCES &nbsp;&nbsp;▶&nbsp;&nbsp; OPEN FOR OPPORTUNITIES &nbsp;&nbsp;▶&nbsp;&nbsp; FRONT END DEVELOPER
+    </marquee>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="bg-text">AT</div>
+      <p class="hero-tag">Frontend Developer</p>
+      <h1 class="hero-name">
+        AVINASH
+        <span class="line2">TRIVEDI</span>
+      </h1>
+      <p class="hero-role"><span>></span> Building the web, one pixel at a time</p>
+      <p class="hero-bio">
+        I build <strong>clear, responsive web experiences</strong> — structure with HTML, polish with CSS, behaviour with JavaScript, and reusable UI with <strong>React</strong>. Data lives in <strong>MySQL</strong>; I care about solid <strong>database management</strong> too.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:avinashtrivedi231@gmail.com" class="btn btn-green">✉ Email Me</a>
+        <a href="https://www.linkedin.com/in/avinash-trivedi" target="_blank" class="btn btn-ghost">LinkedIn →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img
+        src="image/e716d697-5faf-4c91-8a77-b7247e70437a.jpg"
+        alt="Avinash Trivedi"
+      />
+      <div class="hero-img-label">
+        <span>Avinash Trivedi</span>
+        <span>Front End Developer_</span>
+        <span>Available for work ●</span>
+      </div>
+      <div class="fchip fchip-1">⚡ REACT</div>
+      <div class="fchip fchip-2">🛢 MYSQL</div>
+      <div class="fchip fchip-3">🎨 CSS3</div>
+    </div>
+  </section>
+
+  <!-- TICKER 2 -->
+  <div class="ticker-2">
+    <marquee behavior="scroll" direction="right" scrollamount="4">
+      HTML5<b> // </b>CSS3<b> // </b>JAVASCRIPT<b> // </b>REACT<b> // </b>MYSQL<b> // </b>DATABASE MGMT<b> // </b>RESPONSIVE DESIGN<b> // </b>UI/UX<b> // </b>GIT<b> // </b>API INTEGRATION<b> // </b>PROBLEM SOLVING
+    </marquee>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-header reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">ABOUT ME</h2>
+    </div>
+    <div class="about-layout">
+      <div class="reveal" style="position:relative;">
+        <div class="about-img-outer">
+          <img
+            src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600&auto=format&fit=crop&q=80"
+            alt="Developer"
+          />
+        </div>
+        <div class="about-year">24</div>
+      </div>
+      <div class="about-text reveal">
+        <p>I'm <strong>Avinash Trivedi</strong>, focused on the layer users see and feel — the interface. I enjoy turning layouts into fast, accessible pages and sharpening my stack across the front end and how it talks to data.</p>
+        <p>Currently pursuing a <strong>BCA in Data Science & AI with IBM</strong> at Shri Ramswroop Memorial University, I blend academic learning with real-world project building every day.</p>
+        <p>My approach: clean code, thoughtful design, and a love for solving problems through elegant interfaces. Whether it's a pixel-perfect layout or a well-structured database — quality matters at every layer.</p>
+        <div class="about-divider"><span>// STATS</span></div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">2024</span>
+            <span class="stat-label">Journey Start</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Passion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-header reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">WHAT I WORK WITH</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-desc">Semantic, accessible markup for the modern web.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">CSS3</div>
+        <div class="skill-desc">Responsive layouts, animations & polished visuals.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-desc">Dynamic behaviour, DOM manipulation & APIs.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚛️</span>
+        <div class="skill-name">React</div>
+        <div class="skill-desc">Reusable components & state-driven UIs.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🛢</span>
+        <div class="skill-name">MySQL</div>
+        <div class="skill-desc">Relational database design & management.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <div class="skill-name">DB Management</div>
+        <div class="skill-desc">Schema design, queries & data integrity.</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:68%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-header reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">EDUCATION</h2>
+    </div>
+    <div class="edu-layout">
+      <div class="reveal">
+        <div class="edu-card" data-num="01 / EDU">
+          <div class="edu-icon-box">🎓</div>
+          <div class="edu-school">Shri Ramswroop Memorial University</div>
+          <div class="edu-degree">BCA — DATA SCIENCE & ARTIFICIAL INTELLIGENCE WITH IBM</div>
+          <div class="edu-year">2024 — 2028 &nbsp;|&nbsp; Year 01 ✓</div>
+        </div>
+      </div>
+      <div class="edu-img-wrap reveal">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw7Zvba40Q403KrOJNY1PjpwIHI6NX_tv8HA&s"
+          alt="University"
+        />
+        <p class="edu-note">▸ AI + Data Science + IBM Track</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="sec-header reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">LET'S CONNECT</h2>
+    </div>
+    <div class="connect-layout">
+      <div class="connect-text reveal">
+        <p>Prefer email or LinkedIn — either works. Say hello; I'd love to hear what you're building or how we can collaborate on something great.</p>
+        <div class="contact-links">
+          <a href="mailto:avinashtrivedi231@gmail.com" class="contact-link">
+            <div class="clink-icon">✉</div>
+            <div class="clink-info">
+              <div class="clink-label">Email</div>
+              <div class="clink-val">avinashtrivedi231@gmail.com</div>
+            </div>
+            <span>→</span>
+          </a>
+          <a href="https://www.linkedin.com/in/avinash-trivedi" target="_blank" class="contact-link">
+            <div class="clink-icon">🔗</div>
+            <div class="clink-info">
+              <div class="clink-label">LinkedIn</div>
+              <div class="clink-val">Avinash Trivedi | LinkedIn</div>
+            </div>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+      <div class="connect-visual reveal">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpq2Xc7FfiZ0lBpo7DNjoBFcxSxAYclL2wIg&s"
+          alt="Collaboration"
+        />
+        <div class="connect-visual-text">
+          <p class="connect-quote">"The best interfaces are the ones <span>you don't notice</span> — only the experience remains."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER 3 -->
+  <div class="ticker-3">
+    <marquee behavior="scroll" direction="left" scrollamount="3">
+      BUILT WITH HTML <em>//</em> CSS <em>//</em> JAVASCRIPT <em>//</em> REACT <em>//</em> MYSQL &nbsp;▶&nbsp; © AVINASH TRIVEDI &nbsp;▶&nbsp; FRONT END DEVELOPER &nbsp;▶&nbsp; OPEN FOR COLLABORATION &nbsp;▶&nbsp; SHRI RAMSWROOP MEMORIAL UNIVERSITY &nbsp;▶&nbsp; BCA — DATA SCIENCE & AI WITH IBM
+    </marquee>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">AVINASH<span>.</span></div>
+    <span class="footer-copy">© 2024 Avinash Trivedi. Built with HTML, CSS &amp; JavaScript.</span>
+    <div class="footer-links">
+      <a href="mailto:avinashtrivedi231@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/avinash-trivedi" target="_blank">LinkedIn</a>
+      <a href="#hero">Top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 130) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--green)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
